@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Sidharth Choudhary · AI Builder, IIT Jodhpur</title>
-<meta name="description" content="Sidharth Choudhary, final-year MSc–MTech at IIT Jodhpur. Four public projects: a clause classifier, a leakage-auditing agent, an NSE trading strategy and an inventory optimiser." />
+<title>Sidharth Choudhary · Machine Learning and Quant Research, IIT Jodhpur</title>
+<meta name="description" content="Sidharth Choudhary, final-year MSc–MTech at IIT Jodhpur. Three public projects: a contract-clause classifier, a credit risk model with a leakage-auditing agent, and an NSE equity strategy." />
 <link rel="canonical" href="https://www.sidharthjatt.com/" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Sidharth Choudhary · AI Builder, IIT Jodhpur" />
-<meta property="og:description" content="Sidharth Choudhary, final-year MSc–MTech at IIT Jodhpur. Four public projects: a clause classifier, a leakage-auditing agent, an NSE trading strategy and an inventory optimiser." />
+<meta property="og:title" content="Sidharth Choudhary · Machine Learning and Quant Research, IIT Jodhpur" />
+<meta property="og:description" content="Sidharth Choudhary, final-year MSc–MTech at IIT Jodhpur. Three public projects: a contract-clause classifier, a credit risk model with a leakage-auditing agent, and an NSE equity strategy." />
 <meta property="og:url" content="https://www.sidharthjatt.com/" />
 <meta property="og:image" content="https://www.sidharthjatt.com/assets/photo.jpg" />
 <meta name="theme-color" content="#0A0E1A" />
@@ -41,15 +41,15 @@
 <main class="content">
   <header class="hero">
     <div class="hero-inner">
-      <div class="eyebrow intro">AI Builder · IIT Jodhpur</div>
+      <div class="eyebrow intro">Machine learning · Quant research · Credit risk</div>
       <h1>
-        <span class="intro" style="display:block">I build AI systems,</span>
+        <span class="intro" style="display:block">I build models,</span>
         <span class="intro" style="display:block">then I try to <em>break</em> them.</span>
       </h1>
       <p class="lead intro">
         Final-year MSc–MTech in Data and Computational Science at IIT Jodhpur. I work on
-        agents that audit models, models that admit when they're unsure, and a trading
-        strategy I keep testing for the ways it could be fooling me.
+        language models, credit risk and a systematic equity strategy, and I spend about as
+        long testing each one as I spent building it.
       </p>
       <div class="hero-actions intro">
         <a href="projects.html" class="btn btn-primary">See the projects</a>
@@ -61,7 +61,7 @@
 
   <section>
     <div class="wrap">
-      <div class="sec-label reveal">Four projects, four numbers</div>
+      <div class="sec-label reveal">Three projects, three numbers</div>
       <h2 class="sec-title reveal">The number each one <em>actually</em> earned.</h2>
       <p class="lead-text reveal d1">
         A big number is easy to get. These are the ones that were left after I went looking
@@ -69,39 +69,30 @@
       </p>
 
       <div class="ledger">
-        <a class="ledger-row reveal" href="projects.html#reasonable-doubt">
-          <div class="ledger-fig">0.8091</div>
+        <a class="ledger-row reveal" href="projects.html#contract-intelligence">
+          <div class="ledger-fig">0.81</div>
           <div class="ledger-body">
-            <div class="ledger-name">Reasonable Doubt <span>macro-F1, contract clauses</span></div>
-            <p>Claude Sonnet 5 scored 0.6148 on the same 3,000 clauses, zero-shot, at 496× the cost.
-              A fine-tuned DeBERTa on a CPU did the job for $0.00088 per thousand.</p>
+            <div class="ledger-name">Cost-Aware Contract Intelligence <span>macro-F1, contract clauses</span></div>
+            <p>Zero-shot Claude Sonnet 5 scored 0.61 on the same 3,000 clauses, at about 500 times the cost.
+              A fine-tuned DeBERTa on a CPU does the job for an estimated $0.0009 per thousand.</p>
           </div>
           <div class="ledger-go" aria-hidden="true">→</div>
         </a>
-        <a class="ledger-row reveal d1" href="projects.html#honest-mistake">
-          <div class="ledger-fig">0.7296</div>
+        <a class="ledger-row reveal d1" href="projects.html#credit-risk">
+          <div class="ledger-fig">0.730</div>
           <div class="ledger-body">
-            <div class="ledger-name">Honest Mistake <span>ROC-AUC, loan default</span></div>
-            <p>Most public models on this data report above 0.90. They read columns written after
-              the loan closed. I removed 41 of them, then built an agent to find that kind of leak on its own.</p>
+            <div class="ledger-name">Credit Risk Modeling &amp; Integrity Audit <span>ROC-AUC, loan default</span></div>
+            <p>Public models on this data often report above 0.90 because they read columns filled in after
+              the loan ended. I removed 38 of them, then built an agent to look for that kind of leak on its own.</p>
           </div>
           <div class="ledger-go" aria-hidden="true">→</div>
         </a>
-        <a class="ledger-row reveal d2" href="projects.html#predictive-engine">
-          <div class="ledger-fig">8</div>
+        <a class="ledger-row reveal d2" href="projects.html#equity-research">
+          <div class="ledger-fig">26.7%</div>
           <div class="ledger-body">
-            <div class="ledger-name">Predictive Engine <span>NSE universes, one switch</span></div>
-            <p>A stock-ranking strategy run from Nifty 50 to Smallcap 250 after brokerage, slippage and
-              capital-gains tax. On Nifty 100 and MidCap150, every rebalance is reconciled against a NautilusTrader port.</p>
-          </div>
-          <div class="ledger-go" aria-hidden="true">→</div>
-        </a>
-        <a class="ledger-row reveal d3" href="projects.html#regretzero">
-          <div class="ledger-fig">12.0%</div>
-          <div class="ledger-body">
-            <div class="ledger-name">RegretZero <span>less money lost on stock</span></div>
-            <p>£54,631 saved over 12 held-out weeks by ordering for the cost of being wrong,
-              not for forecast accuracy. Same forecasts, different decision.</p>
+            <div class="ledger-name">Cross-Sectional Equity Research <span>CAGR after costs and tax</span></div>
+            <p>Point-in-time Midcap 150 from 2019 to 2026, against 20.5% for buying and holding the index.
+              On Nifty 50 and Nifty 100 most versions don't beat buy and hold, and the results tables show that too.</p>
           </div>
           <div class="ledger-go" aria-hidden="true">→</div>
         </a>
@@ -116,24 +107,24 @@
       <div class="habits">
         <div class="habit reveal">
           <div class="habit-k">01</div>
-          <h3>Rules before results</h3>
-          <p>The accept rule for an experiment gets written down before it runs. Reasonable Doubt's
-            pre-registration runs past 6,000 lines, and when a rule turns out wrong, the fix goes in
-            as a dated amendment, not an edit.</p>
+          <h3>The test set stays untouched</h3>
+          <p>Every project keeps data that no decision is allowed to see: 2019 filings for the clause
+            model, 2017 loans for the credit model, and a two-session gap between training labels and
+            every month the strategy scores.</p>
         </div>
         <div class="habit reveal d1">
           <div class="habit-k">02</div>
           <h3>Failures stay in the record</h3>
-          <p>Two of Reasonable Doubt's three planned tiers were dropped because they lost on
-            measurement. Four pieces of Honest Mistake's third layer were cut and the reasons are
-            in the repo. Predictive Engine keeps every rejected idea next to the one that passed.</p>
+          <p>Sending hard clauses to Sonnet was measured and dropped. The credit agent's wrong flags are
+            listed run by run. The strategy keeps every rejected variant next to the one change that
+            made it in.</p>
         </div>
         <div class="habit reveal d2">
           <div class="habit-k">03</div>
           <h3>Other people can check it</h3>
-          <p>Each project is public. Three are live, and the fourth publishes its code, experiment record and results, though a rerun needs 396 MB of vendor price data that isn't in the repo.
-            Honest Mistake lets you run the audit yourself with your own API key, and RegretZero's
-            dashboard imports the same module that produced its README numbers.</p>
+          <p>All three are public. The clause model runs live on Cloud Run, every agent run can be
+            replayed in the browser, and the strategy's results tables are written by the same code that
+            produced them. Its price data isn't in the repo and is available on request.</p>
         </div>
       </div>
       <div class="home-cta reveal">
