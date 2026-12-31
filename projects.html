@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Projects · Sidharth Choudhary</title>
-<meta name="description" content="Cost-Aware Contract Intelligence, Credit Risk Modeling &amp; Integrity Audit, and Cross-Sectional Equity Research: what each one does, what it found, and where it falls short." />
+<meta name="description" content="Cost-Aware Contract Intelligence, Credit Risk Modeling &amp; Integrity Audit, Cross-Sectional Equity Research, and Hybrid RAG Document Intelligence: what each one does, what it found, and where it falls short." />
 <link rel="canonical" href="https://www.sidharthjatt.com/projects.html" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Projects · Sidharth Choudhary" />
-<meta property="og:description" content="Cost-Aware Contract Intelligence, Credit Risk Modeling &amp; Integrity Audit, and Cross-Sectional Equity Research: what each one does, what it found, and where it falls short." />
+<meta property="og:description" content="Cost-Aware Contract Intelligence, Credit Risk Modeling &amp; Integrity Audit, Cross-Sectional Equity Research, and Hybrid RAG Document Intelligence: what each one does, what it found, and where it falls short." />
 <meta property="og:url" content="https://www.sidharthjatt.com/projects.html" />
 <meta property="og:image" content="https://www.sidharthjatt.com/assets/photo.jpg" />
 <meta name="theme-color" content="#0A0E1A" />
@@ -41,7 +41,7 @@
 <main class="content">
   <div class="wrap page-top">
     <div class="sec-label reveal">Projects</div>
-    <h1 class="sec-title reveal">Three projects. The <em>caveats</em> are included.</h1>
+    <h1 class="sec-title reveal">Four projects. The <em>caveats</em> are included.</h1>
     <p class="lead-text reveal d1">
       Each one below is public, and every number on this page comes from its repository.
       Where something doesn't work, I've said so, because that's usually the first thing
@@ -51,13 +51,14 @@
       <a href="#contract-intelligence"><span>01</span>Contract Intelligence</a>
       <a href="#credit-risk"><span>02</span>Credit Risk</a>
       <a href="#equity-research"><span>03</span>Equity Research</a>
+      <a href="#document-intelligence"><span>04</span>Document Intelligence</a>
     </div>
   </div>
 
   <div class="wrap cases" style="padding-top:0">
     <article class="case reveal" id="contract-intelligence">
       <header class="case-head">
-        <div class="case-idx">01 / 03</div>
+        <div class="case-idx">01 / 04</div>
         <div>
           <h2>Cost-Aware Contract Intelligence</h2>
           <p class="case-tag">Is a large LLM worth paying for when a small fine-tuned model will do?</p>
@@ -73,7 +74,7 @@
     </article>
     <article class="case reveal d1" id="credit-risk">
       <header class="case-head">
-        <div class="case-idx">02 / 03</div>
+        <div class="case-idx">02 / 04</div>
         <div>
           <h2>Credit Risk Modeling &amp; Integrity Audit</h2>
           <p class="case-tag">A default model built without leakage, and an agent that checks it for leaks</p>
@@ -89,7 +90,7 @@
     </article>
     <article class="case reveal d1" id="equity-research">
       <header class="case-head">
-        <div class="case-idx">03 / 03</div>
+        <div class="case-idx">03 / 04</div>
         <div>
           <h2>Cross-Sectional Equity Research &amp; Portfolio Construction</h2>
           <p class="case-tag">Machine-learning stock ranking for NSE, tested the way it would actually trade</p>
@@ -101,6 +102,22 @@
       <div class="case-foot">
         <div class="stack"><span class="chip">LightGBM</span><span class="chip">pandas · NumPy</span><span class="chip">NautilusTrader</span><span class="chip">Walk-forward retraining</span><span class="chip">Zerodha cost model</span><span class="chip">Capital-gains tax</span></div>
         <div class="case-links"><a href="https://github.com/sidharthjatt/cross-sectional-equity-research" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a><a href="https://github.com/sidharthjatt/cross-sectional-equity-research#variants-tested" target="_blank" rel="noopener">Variants tested <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </article>
+    <article class="case reveal d1" id="document-intelligence">
+      <header class="case-head">
+        <div class="case-idx">04 / 04</div>
+        <div>
+          <h2>Hybrid RAG Document Intelligence</h2>
+          <p class="case-tag">Questions answered from your PDFs, with page sources, or not answered at all</p>
+        </div>
+        <div class="case-status"><span class="live-dot"></span>Live</div>
+      </header>
+      <div class="figs"><div class="fig"><div class="fig-n">18 / 20</div><div class="fig-l">questions with the evidence in the top five chunks</div></div><div class="fig"><div class="fig-n">0.96</div><div class="fig-l">faithfulness, scored by RAGAS on 20 answers</div></div><div class="fig"><div class="fig-n">5 / 5</div><div class="fig-l">unanswerable questions refused</div></div></div>
+      <div class="case-grid"><div class="case-block"><h4>The question</h4><p>Can a system answer questions about a PDF using only what the PDF says, show which pages the answer came from, and say so when the answer isn't there?</p></div><div class="case-block"><h4>What I built</h4><p>Text is split into sentences and grouped into chunks of up to 800 characters. Each question runs two searches in Qdrant: dense vectors for passages with a similar meaning, and BM25 for exact terms such as names and numbers. Reciprocal Rank Fusion combines the two rankings, and the top five chunks go to gpt-oss-120b on Groq. Refusal has two checks. If the best semantic match is below a similarity of 0.5, the LLM is never called. If it is called, it must return a fixed "not found" reply when the context has no answer. It runs as a FastAPI service with Docker Compose, and as a Streamlit demo.</p></div><div class="case-block"><h4>What the numbers say</h4><p>I tested it with 25 questions on one paper, Attention Is All You Need. For the 20 with known answers, a chunk holding the evidence was in the top five for 18, with a mean reciprocal rank of 0.75. RAGAS gave the answers 0.96 for faithfulness, 0.93 for answer relevancy and 0.9 for context recall, with Qwen 3.8 27B as the judge so that the model writing the answers wasn't marking its own work. The other five questions ask for things the paper doesn't say, and all five were refused.</p></div><div class="case-block"><h4>Where it falls short</h4><p>One paper and 25 questions say little about other kinds of document, and for two of the 20 the evidence never reached the top five. Scanned PDFs don't work because there is no OCR. Each question is answered on its own, with no chat memory. The demo keeps documents in memory for one session and allows ten questions per visit.</p></div></div>
+      <div class="case-foot">
+        <div class="stack"><span class="chip">Qdrant</span><span class="chip">BM25</span><span class="chip">fastembed</span><span class="chip">gpt-oss-120b on Groq</span><span class="chip">RAGAS</span><span class="chip">FastAPI</span><span class="chip">Docker Compose</span><span class="chip">Streamlit</span></div>
+        <div class="case-links"><a href="https://hybrid-rag-document-intelligence.streamlit.app" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a><a href="https://github.com/sidharthjatt/hybrid-rag-document-intelligence" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>
   </div>
