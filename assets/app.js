@@ -27,11 +27,14 @@
     a.addEventListener('click',e=>{
       const url = a.getAttribute('href');
       if(!url || url.startsWith('http')) return;
+      if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // let the browser open a new tab
       e.preventDefault();
       overlay.classList.add('cover');
       setTimeout(()=>{ window.location.href = url; }, 480);
     });
   });
+  // the back button can restore this page with the cover still on
+  window.addEventListener('pageshow',()=>overlay.classList.remove('cover'));
 })();
 
 /* ---------- SCROLL REVEAL ---------- */
@@ -188,11 +191,13 @@ window.addEventListener('load',()=>{
   const scenes={neural:buildNeural,particles:buildParticles,grid:buildGrid,globe:buildGlobe,waves:buildWaves};
   (scenes[scene3]||buildNeural)();
 
-  let running=true;
-  document.addEventListener('visibilitychange',()=>{running=!document.hidden;if(running)loop();});
+  let frame=0;
+  document.addEventListener('visibilitychange',()=>{
+    cancelAnimationFrame(frame);
+    if(!document.hidden) loop();
+  });
   function loop(){
-    if(!running)return;
-    requestAnimationFrame(loop);
+    frame=requestAnimationFrame(loop);
     const t=clock.getElapsedTime();
     mouseX+=(tX-mouseX)*0.04; mouseY+=(tY-mouseY)*0.04;
     updater(t);
